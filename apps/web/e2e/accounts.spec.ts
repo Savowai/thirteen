@@ -70,6 +70,18 @@ test("a group invite can be used by several people", async ({ browser }) => {
   expect(invites.group).toBe(0);
 });
 
+test("everyone signed out can log in or create an account", async ({ page }) => {
+  await fakeSupabase(page, { a1b2c3d4e5f6a7b8: 1 });
+  await page.goto(`${WEB}/invite/a1b2c3d4e5f6a7b8`);
+  await page.getByRole("tab", { name: "Log in" }).click();
+  await expect(page.getByRole("button", { name: "Log in" })).toBeVisible();
+  await page.goto(WEB);
+  await page.getByRole("tab", { name: "Create account" }).click();
+  await page.getByLabel("Paste your invite link").fill(`${WEB}/invite/a1b2c3d4e5f6a7b8`);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByLabel(/^Username, shown/)).toBeVisible();
+});
+
 test("a table link asks a signed out player to log in", async ({ page }) => {
   await fakeSupabase(page, {});
   await page.goto(`${WEB}/t/ABCDEF`);

@@ -6,10 +6,12 @@ import { useState } from "react";
 import { DEV_AUTH, EMAIL_RESET } from "@/lib/config.ts";
 import { loadIdentity, saveIdentity } from "@/lib/identity.ts";
 import { accounts, supabase } from "@/lib/supabase.ts";
+import { AuthTabs } from "./AuthTabs.tsx";
 import { AvatarPicker } from "./AvatarPicker.tsx";
+import { InviteEntry } from "./InviteEntry.tsx";
 
 export function SignIn({ onDone }: { onDone: () => void }) {
-  return DEV_AUTH ? <DevSignIn onDone={onDone} /> : <Login onDone={onDone} />;
+  return DEV_AUTH ? <DevSignIn onDone={onDone} /> : <AuthTabs initial="login" login={<Login onDone={onDone} />} create={<InviteEntry />} />;
 }
 
 /** Local development only: pick a name, no password. */
@@ -40,7 +42,7 @@ function DevSignIn({ onDone }: { onDone: () => void }) {
   );
 }
 
-function Login({ onDone }: { onDone: () => void }) {
+export function Login({ onDone }: { onDone: () => void }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
@@ -111,9 +113,6 @@ function Login({ onDone }: { onDone: () => void }) {
         </form>
       )}
       {message && <p role="alert" className="rounded-lg bg-black/60 px-3 py-2 text-sm">{message}</p>}
-      <p className="text-center text-xs opacity-80">
-        New here? Thirteen is invite only. Open the invite link your host sent you.
-      </p>
       <p className="flex justify-center gap-4 text-xs underline">
         <Link href="/privacy">Privacy</Link>
         <Link href="/support">Support</Link>
