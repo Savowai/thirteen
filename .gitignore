@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+.env
+.env.*
+!.env.example
+.dev.vars
+.next/
+dist/
+coverage/
+.wrangler/
+.vercel/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.claude/settings.local.json
