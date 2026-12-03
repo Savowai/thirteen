@@ -127,3 +127,4 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * STATS_SECRET generated and set with wrangler; only its hash is stored in `server_secrets`
 * Daily Vercel cron hits /api/keepalive so Supabase does not pause
 * Live checks: pages, manifest, service worker and keep alive 200; server health 200, missing or dev token 401, foreign origin 403
+* Signed out players now get Log in and Create account tabs everywhere; creating still needs an invite (paste the link)

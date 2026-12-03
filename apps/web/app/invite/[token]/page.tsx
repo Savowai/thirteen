@@ -4,8 +4,11 @@ import { USERNAME_PATTERN } from "@thirteen/shared";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AuthTabs } from "@/components/AuthTabs.tsx";
 import { AvatarPicker } from "@/components/AvatarPicker.tsx";
+import { InviteEntry } from "@/components/InviteEntry.tsx";
 import { Notice, Page } from "@/components/Page.tsx";
+import { Login } from "@/components/SignIn.tsx";
 import { useAccount } from "@/lib/account.ts";
 import { accounts, supabase } from "@/lib/supabase.ts";
 
@@ -49,44 +52,47 @@ export default function InvitePage() {
             Go to the game
           </Link>
         </>
-      ) : open === false ? (
+      ) : open !== null ? (
         <>
-          <Notice>This invite has been used, has expired or was turned off. Ask your host for a new one.</Notice>
-          <Link href="/" className="btn-ghost">
-            I already have an account: Log in
-          </Link>
+          {!open && <Notice>This invite has been used, has expired or was turned off. If you already made your account, log in.</Notice>}
+          <AuthTabs
+            initial={open ? "create" : "login"}
+            login={<Login onDone={() => router.replace("/")} />}
+            create={
+              open ? (
+                <form
+                  className="panel flex w-full flex-col gap-4 p-5"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (valid) void submit();
+                  }}
+                >
+                  <label className="flex flex-col gap-2 text-sm">
+                    Username, shown to other players
+                    <input className="field" value={form.username} maxLength={20} onChange={set("username")} autoComplete="username" autoCapitalize="none" autoCorrect="off" />
+                  </label>
+                  <label className="flex flex-col gap-2 text-sm">
+                    Email, for password reset only
+                    <input className="field" type="email" value={form.email} onChange={set("email")} autoComplete="email" />
+                  </label>
+                  <label className="flex flex-col gap-2 text-sm">
+                    Password, 8 characters or more
+                    <input className="field" type="password" value={form.password} maxLength={72} onChange={set("password")} autoComplete="new-password" />
+                  </label>
+                  <AvatarPicker value={avatar} onChange={setAvatar} />
+                  <button className="btn-gold" disabled={!valid || busy}>
+                    Create account
+                  </button>
+                  <Link href="/privacy" className="text-center text-xs underline">
+                    Privacy
+                  </Link>
+                </form>
+              ) : (
+                <InviteEntry />
+              )
+            }
+          />
         </>
-      ) : open ? (
-        <form
-          className="panel flex w-full max-w-sm flex-col gap-4 p-5"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (valid) void submit();
-          }}
-        >
-          <label className="flex flex-col gap-2 text-sm">
-            Username, shown to other players
-            <input className="field" value={form.username} maxLength={20} onChange={set("username")} autoComplete="username" autoCapitalize="none" autoCorrect="off" />
-          </label>
-          <label className="flex flex-col gap-2 text-sm">
-            Email, for password reset only
-            <input className="field" type="email" value={form.email} onChange={set("email")} autoComplete="email" />
-          </label>
-          <label className="flex flex-col gap-2 text-sm">
-            Password, 8 characters or more
-            <input className="field" type="password" value={form.password} maxLength={72} onChange={set("password")} autoComplete="new-password" />
-          </label>
-          <AvatarPicker value={avatar} onChange={setAvatar} />
-          <button className="btn-gold" disabled={!valid || busy}>
-            Create account
-          </button>
-          <Link href="/" className="btn-ghost">
-            I already have an account: Log in
-          </Link>
-          <Link href="/privacy" className="text-center text-xs underline">
-            Privacy
-          </Link>
-        </form>
       ) : null}
       {error && <Notice>{error}</Notice>}
     </Page>
