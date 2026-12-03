@@ -122,3 +122,4 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Playwright: iPhone 14, iPhone SE and Pixel 7. Four players by link through a full game and rematch; personal and group invite signup against a stand in Supabase so no real accounts are made. 15 of 15 passed
 * Polish: opening hint no longer covers side seats; edge cards no longer clipped
 * Owner signed in to Cloudflare with `wrangler login` (2026-12-02)
+* CI runs the browser tests on Android only: the four player game on Linux WebKit exceeded 3 minutes. All three device sizes pass locally
