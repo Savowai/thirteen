@@ -53,7 +53,7 @@ export default function InvitePage() {
         <>
           <Notice>This invite has been used, has expired or was turned off. Ask your host for a new one.</Notice>
           <Link href="/" className="btn-ghost">
-            I already have an account
+            I already have an account: Log in
           </Link>
         </>
       ) : open ? (
@@ -80,6 +80,9 @@ export default function InvitePage() {
           <button className="btn-gold" disabled={!valid || busy}>
             Create account
           </button>
+          <Link href="/" className="btn-ghost">
+            I already have an account: Log in
+          </Link>
           <Link href="/privacy" className="text-center text-xs underline">
             Privacy
           </Link>
