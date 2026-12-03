@@ -7,8 +7,8 @@ Spec: [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md). Where this plan and the spec
 | --- | --- | --- |
 | 1 | Repo setup, CLAUDE.md, rules engine with tests | Done |
 | 2 | Durable Object game server; headless bots play full games over WebSockets (disconnect, reconnect, Ready logic, timeouts) | Done |
-| 3 | Web table UI against the local server; local dev script with 3 bots | Next |
-| 4 | Accounts, invite codes, admin page, lobby, share links, rematch and reset | |
+| 3 | Web table UI against the local server; local dev script with 3 bots | Done |
+| 4 | Accounts, invite codes, admin page, lobby, share links, rematch and reset | Next: needs the Supabase account |
 | 5 | PWA install, mobile polish, cross device testing (Playwright, iPhone and Android viewports) | |
 | 6 | Deploy to Vercel, Cloudflare, Supabase; live link and home screen guide | |
 

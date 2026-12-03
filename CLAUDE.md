@@ -26,7 +26,13 @@ A card is an integer 0..51 = rank * 4 + suit, so numeric order is game order (0 
 
 ## Run locally
 `pnpm install`, `pnpm test`, `pnpm typecheck`.
-`pnpm --filter @thirteen/server dev` starts the server on port 8787. `pnpm --filter @thirteen/server bots` creates a table with 3 bots.
+`pnpm play` starts the server (8787), web app (3000) and 3 bots, and prints a table link.
+
+## Web notes
+* `lib/useTable.ts` owns the socket and reconnects. `components/TableScreen.tsx` is the table.
+* `lib/identity.ts` is a dev only sign in, to be replaced by Supabase in phase 4.
+* Tailwind 4: custom button classes are declared with `@utility` in `app/globals.css`.
+* All art is original inline SVG; sounds are synthesised.
 
 ## Deploy
 Not yet. Phase 6: Vercel (web), Cloudflare (server), Supabase project. Keys go in `.env`, see `.env.example`.

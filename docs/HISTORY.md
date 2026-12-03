@@ -3,13 +3,15 @@
 Backup log so nothing is lost when a chat compacts. Update as work happens. Newest log entries go at the bottom.
 
 ## Current status
-* Phase 1 merged 2026-12-02 (PR 1). Phase 2 (game server) built, 80 tests pass
+* Phases 1 to 3 built. PRs 1 and 2 merged; phase 3 on branch `phase-3-web`
+* Playable locally with `pnpm play`
 * Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md). Hosting: [HOSTING.md](HOSTING.md)
 
 ## Next
-1. Phase 3: web table UI against the local server, dev script with 3 bots
-2. Phase 4 start: owner creates a free Supabase account (tell them exactly then)
-3. Phase 6 start: owner creates a free Cloudflare account (tell them exactly then)
+1. Phase 4 (accounts) is where the owner is needed: free Supabase account, then connect the Supabase connector (or give project URL, anon key and service role key in `.env`)
+2. Phase 4: schema with row level security, invite only signup, admin page, profiles, avatars, stats, account deletion, report and block, privacy and support pages, Supabase token check on the server
+3. Phase 5: PWA install, polish, Playwright tests (iPhone and Android viewports, full game with 4 contexts)
+4. Phase 6: owner creates free Cloudflare account, then deploy
 
 ## Done
 * Created `~/Desktop/thirteen`, PLAN.md, CLAUDE.md, this file
@@ -97,3 +99,7 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Plain hibernating WebSockets, not PartyServer
 * Table codes use an alphabet without 0, O, 1, I, L
 * Auth fails closed until phase 4; dev tokens only with AUTH_MODE=dev
+* Phase 2 merged (PR 2)
+* Phase 3 built: lobby stub, table screen, SVG cards and avatars, fan with drag arrange, timers, turn banner, chat and emotes, sounds, vibration, wake lock, rematch, reset, leave, share link, rules help, scoreboard
+* Verified in the built in browser at iPhone size against 3 bots: full game, rematch, chat, drag arrange, reload restores hand, leave. No console errors
+* Preview entries `thirteen-server` and `thirteen-web` added to ~/Desktop/.claude/launch.json

@@ -37,12 +37,17 @@ export class Bot {
   private acted = "";
   private listeners = new Set<() => void>();
 
-  constructor(
-    readonly serverUrl: string,
-    readonly code: string,
-    readonly token: string,
-    public options: BotOptions = {},
-  ) {}
+  readonly serverUrl: string;
+  readonly code: string;
+  readonly token: string;
+  options: BotOptions;
+
+  constructor(serverUrl: string, code: string, token: string, options: BotOptions = {}) {
+    this.serverUrl = serverUrl;
+    this.code = code;
+    this.token = token;
+    this.options = options;
+  }
 
   connect(): this {
     const url = `${this.serverUrl.replace(/^http/, "ws")}/tables/${this.code}/ws`;
