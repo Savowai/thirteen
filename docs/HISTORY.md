@@ -3,13 +3,13 @@
 Backup log so nothing is lost when a chat compacts. Update as work happens. Newest log entries go at the bottom.
 
 ## Current status
-* Phase 1 merged into main on 2026-12-02 (PR 1, CI passed). 63 tests pass
-* Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md)
-* Hosting research: [HOSTING.md](HOSTING.md)
+* Phase 1 merged 2026-12-02 (PR 1). Phase 2 (game server) built, 80 tests pass
+* Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md). Hosting: [HOSTING.md](HOSTING.md)
 
 ## Next
-1. Owner: confirm the hosting setup (recommended: Vercel + Cloudflare + Supabase, all free)
-2. Phase 2 on branch `phase-2-server`: Durable Object game server and headless bot tests (runs locally, no accounts needed)
+1. Phase 3: web table UI against the local server, dev script with 3 bots
+2. Phase 4 start: owner creates a free Supabase account (tell them exactly then)
+3. Phase 6 start: owner creates a free Cloudflare account (tell them exactly then)
 
 ## Done
 * Created `~/Desktop/thirteen`, PLAN.md, CLAUDE.md, this file
@@ -84,3 +84,16 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Owner asked for the most feasible FREE way to run the demo for at least 4 users, and why Supabase and Cloudflare are needed
 * Vercel checked: Hobby plan, team `asebjunior-7914s-projects`, no marketplace integrations installed, no thirteen project yet
 * Wrote docs/HOSTING.md; recommended keeping the spec stack
+* Owner: stop asking them to do tasks; say exactly when each account is needed and what is needed from them; until then keep working
+* Owner asked about connectors: Supabase and Cloudflare Developer Platform connectors exist, neither connected yet. Cloudflare deploy needs a wrangler browser login
+* Phase 2 built: shared message schemas, table state machine, Durable Object, worker, dev auth, bots, unit and WebSocket integration tests
+
+## Phase 2 decisions (chosen where the spec is silent)
+* Waiting room: the deal happens when 4 are seated and all tap Ready
+* Rematch starts when all 4 tap it
+* A disconnected player's turn is auto passed after 5 s (seat held 60 s)
+* Host is the creator while seated, else the longest seated player. Removal only outside a game; removed players can rejoin with the code
+* A seat's table score leaves with the player
+* Plain hibernating WebSockets, not PartyServer
+* Table codes use an alphabet without 0, O, 1, I, L
+* Auth fails closed until phase 4; dev tokens only with AUTH_MODE=dev
