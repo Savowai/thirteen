@@ -6,8 +6,8 @@ Spec: [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md). Where this plan and the spec
 | # | Scope | Status |
 | --- | --- | --- |
 | 1 | Repo setup, CLAUDE.md, rules engine with tests | Done |
-| 2 | Durable Object game server; headless bots play full games over WebSockets (disconnect, reconnect, Ready logic, timeouts) | Next |
-| 3 | Web table UI against the local server; local dev script with 3 bots | |
+| 2 | Durable Object game server; headless bots play full games over WebSockets (disconnect, reconnect, Ready logic, timeouts) | Done |
+| 3 | Web table UI against the local server; local dev script with 3 bots | Next |
 | 4 | Accounts, invite codes, admin page, lobby, share links, rematch and reset | |
 | 5 | PWA install, mobile polish, cross device testing (Playwright, iPhone and Android viewports) | |
 | 6 | Deploy to Vercel, Cloudflare, Supabase; live link and home screen guide | |
@@ -40,5 +40,7 @@ Spec: [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md). Where this plan and the spec
 | Two instant wins in one deal | Owner ruling: a 3 through A run beats four 2s. Between full runs the higher ace wins (engine default) |
 
 ## Free tier risks to settle
+See [docs/HOSTING.md](docs/HOSTING.md).
+
 * Supabase built in email only reaches project team members. Password reset needs a free custom SMTP provider (phase 4)
 * Free Supabase projects pause after about a week without activity

@@ -1,0 +1,9 @@
+{
+  "name": "thirteen-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "durable_objects": { "bindings": [{ "name": "TABLES", "class_name": "TableObject" }] },
+  // SQLite backed objects are the only kind on the free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TableObject"] }],
+  "observability": { "enabled": true }
+}

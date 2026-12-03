@@ -1,1 +1,22 @@
-{ "name": "@thirteen/server", "version": "0.0.0", "private": true, "type": "module" }
+{
+  "name": "@thirteen/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --var AUTH_MODE:dev",
+    "bots": "node bots/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@types/node": "^26.6.11",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  },
+  "dependencies": {
+    "@thirteen/rules": "workspace:*",
+    "@thirteen/shared": "workspace:*"
+  }
+}

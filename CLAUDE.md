@@ -18,8 +18,15 @@ Update docs/HISTORY.md as you go: every decision, rule ruling, setup step, what 
 ## Rules engine notes
 A card is an integer 0..51 = rank * 4 + suit, so numeric order is game order (0 = 3 of spades, 51 = 2 of hearts). Seats 0..3 are clockwise. Main entry points: `newGame`, `applyAction`, `validatePlay`, `timeoutAction`, `legalPlays`.
 
+## Server notes
+* `src/table.ts` is the whole table state machine, with no I/O and an injected clock. `src/table-object.ts` is a thin Durable Object shell (hibernating WebSockets, one alarm, state in SQLite backed storage).
+* Protocol: `packages/shared/src/protocol.ts`. `POST /tables` creates a table; `GET /tables/:code/ws` upgrades; the first message must be `join` with a token.
+* Auth: `src/auth.ts` fails closed. `AUTH_MODE=dev` (local and tests only, never in deploy config) accepts `dev:<id>:<name>:<avatar>`. Supabase verification arrives in phase 4.
+* Bots in `apps/server/bots` are for tests and local development only. The real game has no CPU players.
+
 ## Run locally
-`pnpm install`, `pnpm test`, `pnpm typecheck`. A full dev script with test bots arrives in phases 2 and 3.
+`pnpm install`, `pnpm test`, `pnpm typecheck`.
+`pnpm --filter @thirteen/server dev` starts the server on port 8787. `pnpm --filter @thirteen/server bots` creates a table with 3 bots.
 
 ## Deploy
 Not yet. Phase 6: Vercel (web), Cloudflare (server), Supabase project. Keys go in `.env`, see `.env.example`.
