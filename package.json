@@ -10,7 +10,8 @@
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
     "play": "node scripts/play.mjs",
-    "local": "pnpm --parallel --filter @thirteen/server --filter @thirteen/web run dev:accounts"
+    "local": "pnpm --parallel --filter @thirteen/server --filter @thirteen/web run dev:accounts",
+    "e2e": "pnpm --filter @thirteen/web e2e"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

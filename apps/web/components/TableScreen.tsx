@@ -212,7 +212,7 @@ function Board({ table, view }: { table: TableConnection; view: TableView }) {
             {status === "playing" && (
               <>
                 <Pile pile={view.pile} by={view.pile ? view.seats[view.pile.seat]!.username : ""} position={view.pile ? (view.pile.seat - you + 4) % 4 : 0} />
-                {!view.pile && <p className="text-sm opacity-80">{view.isOpening ? "Opening play must include the 3 of spades" : "New round"}</p>}
+                {!view.pile && <p className="max-w-40 text-xs text-balance opacity-80">{view.isOpening ? "Opening play must include the 3 of spades" : "New round"}</p>}
               </>
             )}
             {status === "sorting" && (
