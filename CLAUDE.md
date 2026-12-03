@@ -1,0 +1,40 @@
+# Thirteen (Tien Len): instructions for Claude
+
+4 player online card game. Private repo `Savowai/thirteen`.
+
+## After any compaction or new session
+Reread this file and [docs/HISTORY.md](docs/HISTORY.md) before doing anything else. The full spec is [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md) and the plan is [PLAN.md](PLAN.md).
+
+## Keep the history current
+Update docs/HISTORY.md as you go: every decision, rule ruling, setup step, what is done and what is next. Do it in the same branch as the related work.
+
+## Architecture
+* `packages/rules`: pure TypeScript, no I/O. The single source of truth for legality. Server decides; client uses it only to grey out illegal plays and explain why.
+* `packages/shared`: types, constants and message schemas used by web and server.
+* `apps/server`: Cloudflare Worker, one Durable Object per table, authoritative (shuffle, deal, validation, timers, turns). Clients only receive their own hand plus public info.
+* `apps/web`: Next.js App Router, Tailwind, Framer Motion, PWA.
+* Supabase: auth, profiles, invites, stats.
+
+## Rules engine notes
+A card is an integer 0..51 = rank * 4 + suit, so numeric order is game order (0 = 3 of spades, 51 = 2 of hearts). Seats 0..3 are clockwise. Main entry points: `newGame`, `applyAction`, `validatePlay`, `timeoutAction`, `legalPlays`.
+
+## Run locally
+`pnpm install`, `pnpm test`, `pnpm typecheck`. A full dev script with test bots arrives in phases 2 and 3.
+
+## Deploy
+Not yet. Phase 6: Vercel (web), Cloudflare (server), Supabase project. Keys go in `.env`, see `.env.example`.
+
+## Coding conventions
+* TypeScript strict. No `any`.
+* Relative imports in packages use `.ts` extensions.
+* Every rule change needs a test in `packages/rules/test`.
+* Validate every client message on the server. Never send another player's cards.
+
+## Working rules
+1. Build in phases. One branch and PR per phase into main. Push after every phase.
+2. Never commit secrets.
+3. Invite `DarrowSayda` only after showing the username and permission and getting an explicit yes.
+4. Free tiers only. Never create paid accounts or buy anything. If something does not fit a free tier, say so and propose the closest free option.
+5. After each phase: push, summarize what works, say how to test, list what the owner must do.
+6. Original art only.
+7. Owner style: no dashes of any kind in prose written for the owner. Finished work first, no preamble.
