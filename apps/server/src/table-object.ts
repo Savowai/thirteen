@@ -2,6 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import { clientMessageSchema, type ServerMessage } from "@thirteen/shared";
 import { verifyToken } from "./auth.ts";
 import type { WorkerEnv } from "./env.ts";
+import { recordGame } from "./stats.ts";
 import {
   DEFAULT_TIMERS,
   createTable,
@@ -175,6 +176,9 @@ export class TableObject extends DurableObject<WorkerEnv> {
 
   private async save(): Promise<void> {
     if (!this.table) return;
+    const finished = this.table.unrecorded;
+    this.table.unrecorded = null;
+    if (finished) this.ctx.waitUntil(recordGame(finished, this.env));
     await this.ctx.storage.put("table", this.table);
     const next = nextDeadline(this.table, this.config);
     if (next === null) await this.ctx.storage.deleteAlarm();

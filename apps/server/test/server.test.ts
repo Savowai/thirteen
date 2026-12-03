@@ -16,6 +16,7 @@ beforeAll(async () => {
     logLevel: "error",
     vars: {
       AUTH_MODE: "dev",
+      SUPABASE_URL: "",
       SORT_MS: "2500",
       TURN_MS: "1500",
       AWAY_MS: "200",

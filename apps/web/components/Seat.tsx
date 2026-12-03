@@ -16,9 +16,11 @@ export interface SeatProps {
   me?: boolean;
   emote?: ChatEntry | null;
   onRemove?: () => void;
+  /** Opens the block and report options. */
+  onSelect?: () => void;
 }
 
-export function Seat({ seat, active, remaining, inGame, waiting, host, me, emote, onRemove }: SeatProps) {
+export function Seat({ seat, active, remaining, inGame, waiting, host, me, emote, onRemove, onSelect }: SeatProps) {
   if (!seat) {
     return (
       <div className="flex w-24 flex-col items-center gap-1 opacity-70">
@@ -31,9 +33,11 @@ export function Seat({ seat, active, remaining, inGame, waiting, host, me, emote
   return (
     <div className={`relative flex w-24 flex-col items-center gap-1 ${me ? "w-20" : ""}`} data-testid={`seat-${seat.username}`} data-active={active}>
       <div className={`relative size-16 rounded-full transition-shadow ${active ? "shadow-[0_0_0_3px_#f0d58a,0_0_24px_8px_rgb(240_213_138/0.65)]" : "shadow-[0_0_0_2px_rgb(207_168_74/0.55)]"}`}>
-        <Avatar avatar={seat.avatar} className={`size-16 ${seat.connected ? "" : "opacity-40 grayscale"}`} />
+        <button type="button" className="block rounded-full" disabled={!onSelect} onClick={onSelect} aria-label={`Options for ${seat.username}`}>
+          <Avatar avatar={seat.avatar} className={`size-16 ${seat.connected ? "" : "opacity-40 grayscale"}`} />
+        </button>
         {active && (
-          <svg viewBox="0 0 64 64" className="absolute inset-0 -rotate-90">
+          <svg viewBox="0 0 64 64" className="pointer-events-none absolute inset-0 -rotate-90">
             <circle cx="32" cy="32" r="30" fill="none" stroke={remaining < 0.25 ? "#ff6b4a" : "#fff3c4"} strokeWidth="4" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - remaining)} />
           </svg>
         )}

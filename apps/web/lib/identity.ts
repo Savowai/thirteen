@@ -1,6 +1,6 @@
 /**
- * Local development identity. Phase 4 replaces this with Supabase sign in; the server only
- * accepts these tokens when started in dev mode.
+ * Local development identity, used only with NEXT_PUBLIC_AUTH_MODE=dev. The server accepts
+ * these tokens only when started in dev mode.
  */
 import { USERNAME_PATTERN } from "@thirteen/shared";
 
@@ -33,10 +33,10 @@ export const tokenFor = (i: Identity) => `dev:${i.userId}:${i.username}:${i.avat
 export const serverUrl = () =>
   process.env.NEXT_PUBLIC_GAME_SERVER_URL ?? `http://${location.hostname}:8787`;
 
-export async function createTable(identity: Identity): Promise<string> {
+export async function createTable(token: string): Promise<string> {
   const res = await fetch(`${serverUrl()}/tables`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${tokenFor(identity)}` },
+    headers: { Authorization: `Bearer ${token}` },
   });
   if (!res.ok) throw new Error(`Server said ${res.status}`);
   return ((await res.json()) as { code: string }).code;
