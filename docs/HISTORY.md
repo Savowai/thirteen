@@ -3,12 +3,12 @@
 Backup log so nothing is lost when a chat compacts. Update as work happens. Newest log entries go at the bottom.
 
 ## Current status
-* Phases 1 to 3 built. PRs 1 and 2 merged; phase 3 on branch `phase-3-web`
+* Phases 1 to 3 merged into main (PRs 1 to 3). Working branch: `phase-4-accounts`
 * Playable locally with `pnpm play`
 * Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md). Hosting: [HOSTING.md](HOSTING.md)
 
 ## Next
-1. Phase 4 (accounts) is where the owner is needed: free Supabase account, then connect the Supabase connector (or give project URL, anon key and service role key in `.env`)
+1. Asked the owner for the Supabase account (2026-12-02), awaiting it. Phase 4 (accounts) is where the owner is needed: free Supabase account, then connect the Supabase connector (or give project URL, anon key and service role key in `.env`)
 2. Phase 4: schema with row level security, invite only signup, admin page, profiles, avatars, stats, account deletion, report and block, privacy and support pages, Supabase token check on the server
 3. Phase 5: PWA install, polish, Playwright tests (iPhone and Android viewports, full game with 4 contexts)
 4. Phase 6: owner creates free Cloudflare account, then deploy
@@ -103,3 +103,5 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Phase 3 built: lobby stub, table screen, SVG cards and avatars, fan with drag arrange, timers, turn banner, chat and emotes, sounds, vibration, wake lock, rematch, reset, leave, share link, rules help, scoreboard
 * Verified in the built in browser at iPhone size against 3 bots: full game, rematch, chat, drag arrange, reload restores hand, leave. No console errors
 * Preview entries `thirteen-server` and `thirteen-web` added to ~/Desktop/.claude/launch.json
+* Phase 3 merged (PR 3)
+* Owner hit "address in use" running `pnpm play` a second time. Fixed: the script reuses a running server and web app, explains a stuck port, and stops cleanly if a child dies. next-env.d.ts is now gitignored

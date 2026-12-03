@@ -16,3 +16,4 @@ playwright-report/
 .claude/settings.local.json
 *.tsbuildinfo
 apps/web/AGENTS.md
+apps/web/next-env.d.ts
