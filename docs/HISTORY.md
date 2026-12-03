@@ -7,7 +7,7 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md) (received in 7 parts)
 
 ## Next
-1. Owner: answer the `DarrowSayda` write invite question; review and merge the phase 1 PR
+1. Settle hosting choice with the owner
 2. Phase 2: Durable Object game server and headless bot integration tests
 
 ## Done
@@ -52,9 +52,11 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 14. Disconnect: seat held 60 s with auto pass, then game voided and table back to waiting
 15. 3 of spades holder leads every game, including rematches
 
+16. Timeout while leading: lowest card played as a single (3 of spades only on the opening, since it is gone afterwards). Confirmed 2026-12-02
+17. Owner ruling: a 3 through A run beats four 2s
+
 ## Engine defaults chosen where the spec is silent (owner may override)
-* Timeout while leading: lowest card played as a single
-* Two instant wins in one deal: four 2s beats a full run; between full runs the higher ace wins
+* Between two full runs the higher ace wins
 
 ## Technical decisions (proposed, not yet confirmed by owner)
 * Replaced synthetic email idea: the spec requires email for password reset, so store real email and look up username server side
@@ -76,3 +78,6 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Installed pnpm 10.34.9 globally via npm
 * Rules engine written and tested with vitest; typecheck clean
 * Risks noted: Supabase default email only reaches team members; free projects pause when idle
+* Owner approved the `DarrowSayda` invite; sent with write permission (pending their acceptance)
+* Owner: do not ask them to pull or merge pull requests. Claude merges once checks pass
+* Owner asked for the most feasible FREE way to run the demo for at least 4 users, and why Supabase and Cloudflare are needed

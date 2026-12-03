@@ -36,8 +36,8 @@ Spec: [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md). Where this plan and the spec
 | Bombing after passing | Settled by spec: never |
 | Disconnect grace | Settled by spec: 60 s, then game voided |
 | Turn timeout | Settled by spec: auto pass |
-| Timeout while leading (cannot pass), including the opening | Engine default: play the lowest card as a single. Owner may override |
-| Two instant wins in one deal | Engine default: four 2s beats a full run; between full runs the higher ace wins. Owner may override |
+| Timeout while leading (cannot pass), including the opening | Owner confirmed: play the lowest card as a single (the 3 of spades only on the opening) |
+| Two instant wins in one deal | Owner ruling: a 3 through A run beats four 2s. Between full runs the higher ace wins (engine default) |
 
 ## Free tier risks to settle
 * Supabase built in email only reaches project team members. Password reset needs a free custom SMTP provider (phase 4)

@@ -162,7 +162,8 @@ describe("instant wins", () => {
     const low = parseCards("3S 4S 5S 6S 7S 8S 9S 10S JS QS KS AS");
     const high = parseCards("3H 4H 5H 6H 7H 8H 9H 10H JH QH KH AH");
     expect(findInstantWin([low, high])).toEqual({ seat: 1, kind: "fullRun" });
-    expect(findInstantWin([high, parseCards("2S 2C 2D 2H")])).toEqual({ seat: 1, kind: "fourTwos" });
+    expect(findInstantWin([parseCards("2S 2C 2D 2H"), low])).toEqual({ seat: 1, kind: "fullRun" });
+    expect(findInstantWin([low, parseCards("2S 2C 2D 2H")])).toEqual({ seat: 0, kind: "fullRun" });
   });
 });
 

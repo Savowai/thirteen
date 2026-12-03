@@ -31,9 +31,9 @@ Not yet. Phase 6: Vercel (web), Cloudflare (server), Supabase project. Keys go i
 * Validate every client message on the server. Never send another player's cards.
 
 ## Working rules
-1. Build in phases. One branch and PR per phase into main. Push after every phase.
+1. Build in phases. One branch and PR per phase into main. Push after every phase. Merge the PR yourself once checks pass; do not ask the owner to pull or merge.
 2. Never commit secrets.
-3. Invite `DarrowSayda` only after showing the username and permission and getting an explicit yes.
+3. `DarrowSayda` was invited with write access after owner approval. Ask before any other invite or access change.
 4. Free tiers only. Never create paid accounts or buy anything. If something does not fit a free tier, say so and propose the closest free option.
 5. After each phase: push, summarize what works, say how to test, list what the owner must do.
 6. Original art only.
