@@ -21,7 +21,7 @@ A card is an integer 0..51 = rank * 4 + suit, so numeric order is game order (0 
 ## Server notes
 * `src/table.ts` is the whole table state machine, with no I/O and an injected clock. `src/table-object.ts` is a thin Durable Object shell (hibernating WebSockets, one alarm, state in SQLite backed storage).
 * Protocol: `packages/shared/src/protocol.ts`. `POST /tables` creates a table; `GET /tables/:code/ws` upgrades; the first message must be `join` with a token.
-* Auth: `src/auth.ts` fails closed. `AUTH_MODE=dev` (local and tests only, never in deploy config) accepts `dev:<id>:<name>:<avatar>`. Supabase verification arrives in phase 4.
+* Auth: `src/auth.ts` fails closed. `AUTH_MODE=dev` (local and tests only, never in deploy config) accepts `dev:<id>:<name>:<avatar>`. Otherwise the token is checked with Supabase and the profile read with it.
 * Bots in `apps/server/bots` are for tests and local development only. The real game has no CPU players.
 
 ## Run locally
@@ -30,12 +30,13 @@ A card is an integer 0..51 = rank * 4 + suit, so numeric order is game order (0 
 
 ## Web notes
 * `lib/useTable.ts` owns the socket and reconnects. `components/TableScreen.tsx` is the table.
-* `lib/identity.ts` is a dev only sign in, to be replaced by Supabase in phase 4.
+* `lib/account.ts` holds sign in state and tokens. `lib/identity.ts` is the dev only name picker (`NEXT_PUBLIC_AUTH_MODE=dev`).
+* Database changes go in `supabase/migrations`; account actions needing the service role live in `supabase/functions/accounts`.
 * Tailwind 4: custom button classes are declared with `@utility` in `app/globals.css`.
 * All art is original inline SVG; sounds are synthesised.
 
 ## Deploy
-Not yet. Phase 6: Vercel (web), Cloudflare (server), Supabase project. Keys go in `.env`, see `.env.example`.
+Supabase project `brmibsjzpbhzzvmofdwf` is live. Phase 6: Vercel (web), Cloudflare (server). See docs/HISTORY.md for the phase 6 setup steps.
 
 ## Coding conventions
 * TypeScript strict. No `any`.

@@ -5,5 +5,10 @@
   "durable_objects": { "bindings": [{ "name": "TABLES", "class_name": "TableObject" }] },
   // SQLite backed objects are the only kind on the free plan.
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["TableObject"] }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Both values are public by design. Secrets are set with `wrangler secret put`.
+  "vars": {
+    "SUPABASE_URL": "https://brmibsjzpbhzzvmofdwf.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_EgWKcvyygb_gEbDLy4evvQ_pJJ0EAfk"
+  }
 }

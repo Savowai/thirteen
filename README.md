@@ -3,7 +3,7 @@
 Invite only online card game of Thirteen (Tien Len) for exactly 4 human players, installable as a PWA.
 
 ## Status
-Phase 3 of 6 complete: rules engine, game server and web table, playable locally.
+Phase 4 of 6 complete: rules engine, game server, web table and invite only accounts, running locally.
 
 ## Layout
 | Path | Contents |
@@ -21,7 +21,8 @@ Needs Node 20 or later and pnpm 10.
 pnpm install
 pnpm test
 pnpm typecheck
-pnpm play   # server, web app and 3 test bots; open the printed link
+pnpm play    # server, web app and 3 test bots, no accounts; open the printed link
+pnpm local   # server and web app with real accounts at http://localhost:3000
 ```
 
 See [CLAUDE.md](CLAUDE.md) for architecture and conventions, and [PLAN.md](PLAN.md) for the plan.

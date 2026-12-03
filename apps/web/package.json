@@ -4,12 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 3000",
+    "dev": "NEXT_PUBLIC_AUTH_MODE=dev next dev --port 3000",
+    "dev:accounts": "next dev --port 3000",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@thirteen/rules": "workspace:*",
     "@thirteen/shared": "workspace:*",
     "framer-motion": "^14.14.0",

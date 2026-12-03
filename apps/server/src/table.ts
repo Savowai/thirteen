@@ -63,7 +63,14 @@ export interface Seat extends User {
   chatTimes: number[];
 }
 
+export interface FinishedGame {
+  winner: string;
+  players: string[];
+}
+
 export interface Table {
+  /** A completed game still to be written to lifetime stats. */
+  unrecorded: FinishedGame | null;
   code: string;
   hostId: string;
   status: TableStatus;
@@ -108,6 +115,7 @@ export const createTable = (code: string, hostId: string, now: number): Table =>
   notice: null,
   chat: [],
   chatSeq: 0,
+  unrecorded: null,
 });
 
 export const seatOf = (t: Table, userId: string): number =>
@@ -209,6 +217,7 @@ function finish(t: Table): void {
   const { seat, reason } = t.game!.winner!;
   const winner = t.seats[seat]!;
   winner.score++;
+  t.unrecorded = { winner: winner.userId, players: occupied(t).map((s) => s.userId) };
   t.status = "finished";
   t.sortEndsAt = null;
   t.turnStartedAt = null;

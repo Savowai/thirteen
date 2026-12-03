@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev --port 8787 --var AUTH_MODE:dev",
+    "dev:accounts": "wrangler dev --port 8787",
     "bots": "node bots/cli.ts",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"

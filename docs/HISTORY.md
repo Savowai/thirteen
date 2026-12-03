@@ -3,15 +3,16 @@
 Backup log so nothing is lost when a chat compacts. Update as work happens. Newest log entries go at the bottom.
 
 ## Current status
-* Phases 1 to 3 built. PRs 1 and 2 merged; phase 3 on branch `phase-3-web`
-* Playable locally with `pnpm play`
+* Phases 1 to 4 built (PRs 1 to 4)
+* `pnpm play` for solo testing with bots; `pnpm local` for real accounts on this Mac
 * Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md). Hosting: [HOSTING.md](HOSTING.md)
 
 ## Next
-1. Phase 4 (accounts) is where the owner is needed: free Supabase account, then connect the Supabase connector (or give project URL, anon key and service role key in `.env`)
-2. Phase 4: schema with row level security, invite only signup, admin page, profiles, avatars, stats, account deletion, report and block, privacy and support pages, Supabase token check on the server
-3. Phase 5: PWA install, polish, Playwright tests (iPhone and Android viewports, full game with 4 contexts)
-4. Phase 6: owner creates free Cloudflare account, then deploy
+1. Owner creates the admin account with the one use owner invite link (given in chat, never committed)
+2. Phase 5: PWA install, polish, Playwright tests (iPhone and Android viewports, full game with 4 contexts)
+3. Phase 6: deploy. Owner connects Cloudflare or clicks Allow on `pnpm dlx wrangler login`
+4. Phase 6 setup: set `STATS_SECRET` with `wrangler secret put` and insert its sha256 hash into `server_secrets` (wins are not recorded until then); set ALLOWED_ORIGINS; add the reset URL to the Supabase redirect allow list; daily cron so the project does not pause
+5. Owner choice pending: password reset by free SMTP (Gmail app password) or admin reset only
 
 ## Done
 * Created `~/Desktop/thirteen`, PLAN.md, CLAUDE.md, this file
@@ -103,3 +104,14 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Phase 3 built: lobby stub, table screen, SVG cards and avatars, fan with drag arrange, timers, turn banner, chat and emotes, sounds, vibration, wake lock, rematch, reset, leave, share link, rules help, scoreboard
 * Verified in the built in browser at iPhone size against 3 bots: full game, rematch, chat, drag arrange, reload restores hand, leave. No console errors
 * Preview entries `thirteen-server` and `thirteen-web` added to ~/Desktop/.claude/launch.json
+* Phase 3 merged (PR 3)
+* Owner hit "address in use" running `pnpm play` a second time. Fixed: the script reuses a running server and web app, explains a stuck port, and stops cleanly if a child dies. next-env.d.ts is now gitignored
+
+## Phase 4: accounts
+* Free Supabase project `thirteen` (ref `brmibsjzpbhzzvmofdwf`, us-west-1, org Savowai, $0)
+* Migration `supabase/migrations/0001_accounts.sql`: invites, profiles, blocks, reports, row level security; signup consumes an invite inside the database. 10 of 10 SQL checks passed in a rolled back transaction
+* Edge function `supabase/functions/accounts`: signup, login by username (10 failures per 15 min), delete, admin remove and password reset. The service role key stays inside Supabase, so the owner never handles it
+* Game server verifies the Supabase token and reads the profile; records results through the secret checked `record_game` function
+* Web: log in, invite signup, profile, admin, block and report, privacy, support, password reset page
+* Verified: typecheck, 63 rules and 20 server tests, web build, account pages against the live project, table with 3 bots in dev mode
+* Not yet verified: signup and admin flows with a real account (needs the owner's account)

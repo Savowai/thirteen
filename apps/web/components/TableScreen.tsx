@@ -6,7 +6,7 @@ import { MotionConfig, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNow, useStored, useWakeLock } from "@/lib/hooks.ts";
-import type { Identity } from "@/lib/identity.ts";
+import { useBlocks } from "@/lib/blocks.ts";
 import { effect } from "@/lib/sound.ts";
 import { useTable, type ClosedReason, type TableConnection } from "@/lib/useTable.ts";
 import { Chat } from "./Chat.tsx";
@@ -14,6 +14,7 @@ import { CardFace } from "./Card.tsx";
 import { Hand } from "./Hand.tsx";
 import { Modal } from "./Modal.tsx";
 import { Pile } from "./Pile.tsx";
+import { PlayerDialog } from "./PlayerDialog.tsx";
 import { RulesHelp } from "./RulesHelp.tsx";
 import { Seat } from "./Seat.tsx";
 
@@ -26,9 +27,9 @@ const CLOSED_TEXT: Record<ClosedReason, string> = {
   unauthorized: "Your sign in was not accepted.",
 };
 
-export function TableScreen({ code, identity }: { code: string; identity: Identity }) {
+export function TableScreen({ code, userId }: { code: string; userId: string }) {
   const router = useRouter();
-  const table = useTable(code, identity);
+  const table = useTable(code, userId);
 
   useEffect(() => {
     if (table.closed === "left") router.replace("/");
@@ -77,6 +78,9 @@ function Board({ table, view }: { table: TableConnection; view: TableView }) {
   const [soundOn, setSoundOn] = useStored("thirteen.sound", true);
   const [bannerOn, setBannerOn] = useStored("thirteen.banner", true);
   const [hint, setHint] = useState("");
+  const [player, setPlayer] = useState<number | null>(null);
+  const { blocked, setBlock } = useBlocks();
+  const heard = useMemo(() => chats.filter((c) => !blocked.includes(c.userId)), [chats, blocked]);
   const now = useNow() + clockOffset;
 
   const { status, you, hand } = view;
@@ -138,7 +142,7 @@ function Board({ table, view }: { table: TableConnection; view: TableView }) {
   const sortLeft = view.sortEndsAt ? Math.max(0, Math.ceil((view.sortEndsAt - now) / 1000)) : 0;
 
   const emoteFor = (userId: string): ChatEntry | null => {
-    const last = chats.findLast((c) => c.userId === userId && c.kind === "emote");
+    const last = heard.findLast((c) => c.userId === userId && c.kind === "emote");
     return last && now - last.at < 2_500 ? last : null;
   };
 
@@ -157,6 +161,7 @@ function Board({ table, view }: { table: TableConnection; view: TableView }) {
         waiting={status === "waiting" || status === "sorting" || status === "finished"}
         host={status === "waiting" && view.host === index}
         emote={seat && emoteFor(seat.userId)}
+        onSelect={seat && position !== 0 ? () => setPlayer(index) : undefined}
         onRemove={isHost && position !== 0 && !inGame && seat ? () => send({ t: "remove", seat: index }) : undefined}
       />
     );
@@ -227,7 +232,7 @@ function Board({ table, view }: { table: TableConnection; view: TableView }) {
         <div className="shrink-0 px-1 pb-1">
           <div className="flex items-end justify-between gap-2 px-1">
             <div className="flex w-24 justify-start">
-              <Chat chats={chats} me={me.userId} send={send} />
+              <Chat chats={heard} me={me.userId} send={send} />
             </div>
             {renderSeat(0)}
             <div className="flex w-24 justify-end">
@@ -275,6 +280,15 @@ function Board({ table, view }: { table: TableConnection; view: TableView }) {
         </div>
       </div>
 
+      {player !== null && view.seats[player] && (
+        <PlayerDialog
+          seat={view.seats[player]!}
+          code={view.code}
+          blocked={blocked.includes(view.seats[player]!.userId)}
+          onBlock={(on) => setBlock(view.seats[player]!.userId, on)}
+          onClose={() => setPlayer(null)}
+        />
+      )}
       {dialog === "rules" && <RulesHelp onClose={() => setDialog(null)} />}
       {dialog === "scores" && (
         <Modal title="Scoreboard" onClose={() => setDialog(null)}>

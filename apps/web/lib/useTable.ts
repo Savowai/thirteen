@@ -2,7 +2,8 @@
 
 import type { ChatEntry, ClientMessage, ServerMessage, TableView } from "@thirteen/shared";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { serverUrl, tokenFor, type Identity } from "./identity.ts";
+import { getToken } from "./account.ts";
+import { serverUrl } from "./identity.ts";
 
 export type ClosedReason = Extract<ServerMessage, { t: "closed" }>["reason"];
 
@@ -19,7 +20,7 @@ export interface TableConnection {
 }
 
 /** One live socket per table, reconnecting after drops and when the app returns to the front. */
-export function useTable(code: string, identity: Identity | null): TableConnection {
+export function useTable(code: string, userId: string): TableConnection {
   const [view, setView] = useState<TableView | null>(null);
   const [chats, setChats] = useState<ChatEntry[]>([]);
   const [connected, setConnected] = useState(false);
@@ -30,7 +31,6 @@ export function useTable(code: string, identity: Identity | null): TableConnecti
   const socket = useRef<WebSocket | null>(null);
 
   useEffect(() => {
-    if (!identity) return;
     let stopped = false;
     let final = false;
     let delay = 500;
@@ -44,7 +44,12 @@ export function useTable(code: string, identity: Identity | null): TableConnecti
       const ws = new WebSocket(`${serverUrl().replace(/^http/, "ws")}/tables/${code}/ws`);
       socket.current = ws;
       lastHeard = Date.now();
-      ws.onopen = () => ws.send(JSON.stringify({ t: "join", token: tokenFor(identity) }));
+      ws.onopen = () => {
+        // A fresh token on every connection, since they expire.
+        void getToken().then((token) => {
+          if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ t: "join", token }));
+        });
+      };
       ws.onmessage = (event) => {
         if (socket.current !== ws) return;
         lastHeard = Date.now();
@@ -102,7 +107,7 @@ export function useTable(code: string, identity: Identity | null): TableConnecti
       socket.current = null;
       ws?.close();
     };
-  }, [code, identity, attempt]);
+  }, [code, userId, attempt]);
 
   const send = useCallback((msg: ClientMessage) => {
     if (socket.current?.readyState === WebSocket.OPEN) socket.current.send(JSON.stringify(msg));
