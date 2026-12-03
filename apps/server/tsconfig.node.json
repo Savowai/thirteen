@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "lib": ["ES2022", "DOM"], "types": ["node"] },
+  "compilerOptions": { "lib": ["ES2022", "DOM"], "types": ["node"], "erasableSyntaxOnly": true },
   "include": ["test", "bots", "src/table.ts", "src/chat.ts"]
 }

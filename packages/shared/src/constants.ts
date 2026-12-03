@@ -9,5 +9,7 @@ export const TABLE_CODE_LENGTH = 6;
 /** No 0/O or 1/I/L, so codes are easy to read aloud. */
 export const TABLE_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 export const CHAT_MAX_LENGTH = 200;
+export const AVATAR_COUNT = 8;
+export const USERNAME_PATTERN = /^[A-Za-z0-9_ ]{1,20}$/;
 export const CHAT_HISTORY = 50;
 export const EMOTES = ["👍", "😂", "😮", "😢", "🔥", "👏"] as const;
