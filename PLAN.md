@@ -40,5 +40,7 @@ Spec: [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md). Where this plan and the spec
 | Two instant wins in one deal | Owner ruling: a 3 through A run beats four 2s. Between full runs the higher ace wins (engine default) |
 
 ## Free tier risks to settle
+See [docs/HOSTING.md](docs/HOSTING.md).
+
 * Supabase built in email only reaches project team members. Password reset needs a free custom SMTP provider (phase 4)
 * Free Supabase projects pause after about a week without activity

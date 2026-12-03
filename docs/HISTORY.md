@@ -3,12 +3,13 @@
 Backup log so nothing is lost when a chat compacts. Update as work happens. Newest log entries go at the bottom.
 
 ## Current status
-* Phase 1 (repo setup and rules engine) built. 63 tests pass, including a 10,000 game simulation
-* Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md) (received in 7 parts)
+* Phase 1 merged into main on 2026-12-02 (PR 1, CI passed). 63 tests pass
+* Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md)
+* Hosting research: [HOSTING.md](HOSTING.md)
 
 ## Next
-1. Settle hosting choice with the owner
-2. Phase 2: Durable Object game server and headless bot integration tests
+1. Owner: confirm the hosting setup (recommended: Vercel + Cloudflare + Supabase, all free)
+2. Phase 2 on branch `phase-2-server`: Durable Object game server and headless bot tests (runs locally, no accounts needed)
 
 ## Done
 * Created `~/Desktop/thirteen`, PLAN.md, CLAUDE.md, this file
@@ -81,3 +82,5 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Owner approved the `DarrowSayda` invite; sent with write permission (pending their acceptance)
 * Owner: do not ask them to pull or merge pull requests. Claude merges once checks pass
 * Owner asked for the most feasible FREE way to run the demo for at least 4 users, and why Supabase and Cloudflare are needed
+* Vercel checked: Hobby plan, team `asebjunior-7914s-projects`, no marketplace integrations installed, no thirteen project yet
+* Wrote docs/HOSTING.md; recommended keeping the spec stack
