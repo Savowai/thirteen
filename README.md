@@ -3,7 +3,7 @@
 Invite only online card game of Thirteen (Tien Len) for exactly 4 human players, installable as a PWA.
 
 ## Status
-Phase 5 of 6 complete: installable app, invite only accounts and device tests. Deploy is next.
+All 6 phases built. Live at https://thirteen-phi.vercel.app (invite only). Home screen guide: [docs/HOME_SCREEN.md](docs/HOME_SCREEN.md).
 
 ## Layout
 | Path | Contents |

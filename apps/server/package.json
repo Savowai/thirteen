@@ -8,7 +8,8 @@
     "dev:accounts": "wrangler dev --port 8787",
     "bots": "node bots/cli.ts",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
+    "deploy": "wrangler deploy --var ALLOWED_ORIGINS:https://thirteen-phi.vercel.app"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261201.1",

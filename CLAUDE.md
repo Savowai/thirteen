@@ -36,7 +36,7 @@ A card is an integer 0..51 = rank * 4 + suit, so numeric order is game order (0 
 * All art is original inline SVG; sounds are synthesised.
 
 ## Deploy
-Supabase project `brmibsjzpbhzzvmofdwf` is live. Phase 6: Vercel (web), Cloudflare (server). See docs/HISTORY.md for the phase 6 setup steps.
+Live. Web: `vercel deploy --prod` from the repo root (project `thirteen`, root `apps/web`, https://thirteen-phi.vercel.app). Server: `pnpm --filter @thirteen/server run deploy` (https://thirteen-server.thirteen-server.workers.dev). Database: Supabase `brmibsjzpbhzzvmofdwf`.
 
 ## Coding conventions
 * TypeScript strict. No `any`.
