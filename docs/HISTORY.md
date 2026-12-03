@@ -16,6 +16,7 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * pnpm monorepo, README, .gitignore, .env.example, CI workflow
 * `packages/rules`: cards, combos, bomb order, validation, deal, turns, passing, instant wins, scoring, move generator
 * `packages/shared`: table constants
+* Created private repo https://github.com/Savowai/thirteen, opened PR https://github.com/Savowai/thirteen/pull/1 (not merged)
 
 ## Original brief (owner, 2026-12-02)
 **Task:** project folder `thirteen`, build "Thirteen" (Tien Len), a 4 player online card game. Plan first, then build in phases. A full build prompt will follow.
