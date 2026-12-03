@@ -1,0 +1,6 @@
+.env*
+.wrangler
+**/.wrangler
+**/.next*
+**/test-results
+**/playwright-report

@@ -3,7 +3,7 @@
 import { USERNAME_PATTERN } from "@thirteen/shared";
 import Link from "next/link";
 import { useState } from "react";
-import { DEV_AUTH } from "@/lib/config.ts";
+import { DEV_AUTH, EMAIL_RESET } from "@/lib/config.ts";
 import { loadIdentity, saveIdentity } from "@/lib/identity.ts";
 import { accounts, supabase } from "@/lib/supabase.ts";
 import { AvatarPicker } from "./AvatarPicker.tsx";
@@ -105,7 +105,7 @@ function Login({ onDone }: { onDone: () => void }) {
           <button className="btn-gold" disabled={busy}>
             Log in
           </button>
-          <button type="button" className="text-sm underline" onClick={() => setForgot(true)}>
+          <button type="button" className="text-sm underline" onClick={() => (EMAIL_RESET ? setForgot(true) : setMessage("Ask your host to reset your password. They will send you a temporary one."))}>
             Forgot password?
           </button>
         </form>
