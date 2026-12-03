@@ -28,7 +28,7 @@ export function Hand({ cards, selected, onToggle, onArrange }: HandProps) {
   }, []);
 
   const cardWidth = Math.min(72, Math.max(56, width / 6));
-  const step = order.length > 1 ? Math.min(cardWidth * 0.75, (width - cardWidth - 8) / (order.length - 1)) : cardWidth;
+  const step = order.length > 1 ? Math.min(cardWidth * 0.75, (width - cardWidth - 28) / (order.length - 1)) : cardWidth;
   const middle = (order.length - 1) / 2;
 
   return (

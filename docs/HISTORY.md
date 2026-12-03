@@ -115,3 +115,10 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Web: log in, invite signup, profile, admin, block and report, privacy, support, password reset page
 * Verified: typecheck, 63 rules and 20 server tests, web build, account pages against the live project, table with 3 bots in dev mode
 * Not yet verified: signup and admin flows with a real account (needs the owner's account)
+* Phase 4 merged (PR 4)
+
+## Phase 5: phone app and device tests
+* Manifest, original icons and iOS launch screens (`pnpm --filter @thirteen/web icons`), service worker with offline page, install hint, security headers, Escape closes dialogs
+* Playwright: iPhone 14, iPhone SE and Pixel 7. Four players by link through a full game and rematch; personal and group invite signup against a stand in Supabase so no real accounts are made. 15 of 15 passed
+* Polish: opening hint no longer covers side seats; edge cards no longer clipped
+* Owner signed in to Cloudflare with `wrangler login` (2026-12-02)

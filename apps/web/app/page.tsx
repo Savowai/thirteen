@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Avatar } from "@/components/Avatar.tsx";
+import { InstallHint } from "@/components/InstallHint.tsx";
 import { Notice, Page } from "@/components/Page.tsx";
 import { SignIn } from "@/components/SignIn.tsx";
 import { getToken, useAccount } from "@/lib/account.ts";
@@ -76,6 +77,7 @@ export default function Home() {
         </div>
       )}
       {error && <Notice>{error}</Notice>}
+      <InstallHint />
     </Page>
   );
 }
