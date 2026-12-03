@@ -3,16 +3,13 @@
 Backup log so nothing is lost when a chat compacts. Update as work happens. Newest log entries go at the bottom.
 
 ## Current status
-* Phases 1 to 4 built (PRs 1 to 4)
-* `pnpm play` for solo testing with bots; `pnpm local` for real accounts on this Mac
-* Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md). Hosting: [HOSTING.md](HOSTING.md)
+* All 6 phases built and deployed. Web https://thirteen-phi.vercel.app, server https://thirteen-server.thirteen-server.workers.dev
+* Full spec: [BUILD_PROMPT.md](BUILD_PROMPT.md). Hosting: [HOSTING.md](HOSTING.md). Guide: [HOME_SCREEN.md](HOME_SCREEN.md)
 
 ## Next
-1. Owner creates the admin account with the one use owner invite link (given in chat, never committed)
-2. Phase 5: PWA install, polish, Playwright tests (iPhone and Android viewports, full game with 4 contexts)
-3. Phase 6: deploy. Owner connects Cloudflare or clicks Allow on `pnpm dlx wrangler login`
-4. Phase 6 setup: set `STATS_SECRET` with `wrangler secret put` and insert its sha256 hash into `server_secrets` (wins are not recorded until then); set ALLOWED_ORIGINS; add the reset URL to the Supabase redirect allow list; daily cron so the project does not pause
-5. Owner choice pending: password reset by free SMTP (Gmail app password) or admin reset only
+1. Owner creates the admin account with the one use owner invite (given in chat, never committed), then invites players
+2. First real four player game on the live site; confirm wins appear in My Profile
+3. Password reset email still needs a mail provider (for example a Gmail app password set as Supabase SMTP, the live site added to the redirect allow list, then NEXT_PUBLIC_EMAIL_RESET=true). Until then the host resets passwords
 
 ## Done
 * Created `~/Desktop/thirteen`, PLAN.md, CLAUDE.md, this file
@@ -123,3 +120,10 @@ Backup log so nothing is lost when a chat compacts. Update as work happens. Newe
 * Polish: opening hint no longer covers side seats; edge cards no longer clipped
 * Owner signed in to Cloudflare with `wrangler login` (2026-12-02)
 * CI runs the browser tests on Android only: the four player game on Linux WebKit exceeded 3 minutes. All three device sizes pass locally
+
+## Phase 6: deploy (2026-12-03)
+* Cloudflare Worker deployed; wrangler registered the workers.dev subdomain `thirteen-server`
+* Vercel project `thirteen` with root `apps/web`; NEXT_PUBLIC_GAME_SERVER_URL set for production
+* STATS_SECRET generated and set with wrangler; only its hash is stored in `server_secrets`
+* Daily Vercel cron hits /api/keepalive so Supabase does not pause
+* Live checks: pages, manifest, service worker and keep alive 200; server health 200, missing or dev token 401, foreign origin 403
