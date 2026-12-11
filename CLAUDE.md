@@ -1,6 +1,6 @@
 # Thirteen (Tien Len): instructions for Claude
 
-4 player online card game. Private repo `Savowai/thirteen`.
+4 player online card game. Public repo `Savowai/thirteen`.
 
 ## After any compaction or new session
 Reread this file and [docs/HISTORY.md](docs/HISTORY.md) before doing anything else. The full spec is [docs/BUILD_PROMPT.md](docs/BUILD_PROMPT.md) and the plan is [PLAN.md](PLAN.md).
